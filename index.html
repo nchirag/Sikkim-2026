@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sikkim 2026 · Plan A</title>
+<meta name="theme-color" content="#0f6aa6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sikkim 2026">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <meta name="claude:search" content="Interactive 8-day motorcycle trip planner for Sikkim and Darjeeling in December 2026. Day-by-day itinerary with route links, plus fuel, daylight, budget, expense-splitter, altitude-safety tools and a checklist. Looks like a travel itinerary web app with a mountain hero.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -313,6 +318,9 @@ tb.onclick=()=>{const t=root.dataset.theme==="dark"?"light":"dark";theme(t);ss("
 
 upd();
 setActive(location.hash.slice(1)||sg("sk26l"+PK,""),false);
+if("serviceWorker" in navigator && (location.protocol==="https:" || location.hostname==="localhost")){
+ navigator.serviceWorker.register("./service-worker.js").catch(()=>{});
+}
 </script>
 </body>
 </html>
